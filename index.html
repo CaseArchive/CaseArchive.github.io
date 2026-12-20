@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CaseArchive</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    input { width: 100%; padding: 0.6rem; font-size: 1rem; margin: 1rem 0; box-sizing: border-box; }
+    .item { border: 1px solid #ddd; border-radius: 6px; padding: 0.9rem 1rem; margin-bottom: 0.75rem; }
+    .meta { color: #555; font-size: 0.9rem; margin: 0.2rem 0 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>CaseArchive</h1>
+  <input id="search" type="search" placeholder="Search by title, date, or tag...">
+  <div id="list"></div>
+
+  <script>
+    const items = [
+      {
+        title: "Sample Item",
+        date: "2026-12-20",
+        tags: "document, sample",
+        file: "files/sample.pdf"
+      }
+    ];
+
+    const list = document.getElementById("list");
+    const search = document.getElementById("search");
+
+    function render(query = "") {
+      const q = query.trim().toLowerCase();
+      const matches = items.filter(item =>
+        `${item.title} ${item.date} ${item.tags}`.toLowerCase().includes(q)
+      );
+      list.innerHTML = matches.map(item => `
+        <article class="item">
+          <strong>${item.title}</strong>
+          <div class="meta">${item.date} · ${item.tags}</div>
+          <a href="${item.file}">Open file</a>
+        </article>
+      `).join("") || "<p>No matching items.</p>";
+    }
+
+    search.addEventListener("input", e => render(e.target.value));
+    render();
+  </script>
+</body>
+</html>
